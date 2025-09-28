@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Business Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --padding-inline: clamp(1.5rem, 5vw, 5rem);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Noto Sans Telugu', sans-serif;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem var(--padding-inline);
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #10b981;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+        
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .contact-btn {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .contact-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* Hero Section */
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero {
+            position: relative;
+            height: 90vh;
+            margin-top: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+            padding: 0 var(--padding-inline);
+        }
+
+        .hero-content-wrapper {
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .hero-text-container {
+            flex: 1;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-text-container h1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-text-container p {
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .hero-main-btn {
+            background-color: white;
+            color: #764ba2;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-main-btn:hover {
+            background-color: #f0eaff;
+            transform: translateY(-2px);
+        }
+
+        .small-image-carousel-container {
+            width: 45%;
+            max-width: 600px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .small-image-carousel-inner {
+            display: flex;
+            height: 100%;
+        }
+
+        .small-image-carousel-item {
+            min-width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        .slide-1 { background-image: url('assets/images/e-library.jpg'); }
+        .slide-2 { background-image: url('assets/images/recording\ studio.jpg'); }
+        .slide-3 { background-image: url('assets/images/Talent\ Hunting.jpg'); }
+        .slide-4 { background-image: url('assets/images/Website.jpg'); }
+        .slide-5 { background-image: url('assets/images/you\ tube.jpg'); }
+
+        .small-carousel-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .small-carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .small-carousel-dot.active {
+            background: white;
+            border: 1px solid rgba(0,0,0,0.2);
+        }
+
+        /* Overlapping Card */
+        .single-card-container {
+            display: flex;
+            justify-content: center;
+            position: relative;
+            top: -120px;
+            z-index: 20;
+            padding: 0 var(--padding-inline);
+            margin-bottom: -120px;
+        }
+        
+        .single-card-border-wrapper {
+            position: relative;
+            padding: 2px;
+            border-radius: 20px;
+            background: transparent;
+            transition: all 0.4s ease-in-out;
+            width: 100%;
+            max-width: 900px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .single-card-border-wrapper:hover {
+            padding: 4px;
+            background: linear-gradient(45deg, #FF6B6B, #FFD166, #8DFF8D, #66B2FF, #CC66FF);
+            background-size: 200% 200%;
+            animation: gradientBorderAnimation 3s linear infinite;
+        }
+
+        @keyframes gradientBorderAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .single-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            height: 100%;
+        }
+        
+        .single-card h2 { font-size: clamp(1.8rem, 4vw, 2.2rem); margin-bottom: 1.5rem; color: #1f2937; }
+        .single-card p { color: #6b7280; margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.8; }
+        .card-btn { background-color: transparent; color: #2563eb; border: 1.5px solid #2563eb; padding: 0.8rem 2rem; border-radius: 50px; font-weight: 500; font-size: 1.1rem; cursor: pointer; transition: all 0.3s; }
+        .card-btn:hover { background-color: #2563eb; color: white; }
+
+        /* About Section */
+        .about-section {
+            padding: 180px var(--padding-inline) 80px;
+            background-color: #fff;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            width: 100%;
+        }
+
+        .video-wrapper {
+            flex: 1.7;
+            position: relative;
+            padding-top: 56.25%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            min-width: 300px;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .text-wrapper {
+            flex: 1;
+        }
+
+        .about-logo { width: 100px; height: auto; margin-bottom: 20px; }
+        .text-wrapper h2 { font-size: clamp(2rem, 4vw, 2.5rem); color: #1f2937; margin-bottom: 1rem; }
+        .text-wrapper p { font-size: 1.1rem; color: #6b7280; line-height: 1.8; }
+        
+        /* Services Section */
+        .services-section {
+            padding: 80px var(--padding-inline) 100px;
+            text-align: center;
+        }
+
+        .services-section h2 {
+            font-size: clamp(2.2rem, 5vw, 2.8rem);
+            color: #1f2937;
+            margin-bottom: 4rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .services-section h2:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #2563eb, #10b981);
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: left;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid #e5e7eb;
+        }
+
+        .service-card:hover {
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+            border-color: #d1d5db;
+        }
+
+        .service-card.active {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .service-card .icon-wrapper {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .service-card i { font-size: 1.8rem; }
+        .service-card h3 { font-size: 1.25rem; color: #1f2937; margin-bottom: 8px; font-weight: 600; }
+        .service-card .telugu { font-family: 'Noto Sans Telugu', sans-serif; font-size: 1.15rem; color: #6b7280; font-weight: 500; }
+        
+        .card-1 .icon-wrapper { background-color: #fee2e2; color: #ef4444; }
+        .card-2 .icon-wrapper { background-color: #dcfce7; color: #22c55e; }
+        .card-3 .icon-wrapper { background-color: #f3e8ff; color: #9333ea; }
+        .card-4 .icon-wrapper { background-color: #fef3c7; color: #f59e0b; }
+        .card-5 .icon-wrapper { background-color: #cffafe; color: #06b6d4; }
+        .card-6 .icon-wrapper { background-color: #dbeafe; color: #3b82f6; }
+
+        /* Content Area */
+        .content-area { background: #ffffff; border-radius: 16px; padding: clamp(1.5rem, 4vw, 2.5rem); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); margin: 40px var(--padding-inline); }
+        .content-default { text-align: center; padding: 40px 20px; color: #7f8c8d; }
+        .service-content { display: none; }
+        .service-content.active { display: block; }
+        .service-content h2 { font-size: clamp(1.8rem, 4vw, 2.2rem); }
+        
+        /* Footer */
+        footer { background-color: #1f2937; color: white; padding: 3rem var(--padding-inline); text-align: center; margin-top: 50px; }
+        .footer-content { width: 100%; }
+        .footer-content p { margin-top: 2rem; color: #9ca3af; }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .hero-content-wrapper, .about-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text-container { margin-bottom: 30px; }
+            .small-image-carousel-container { width: 100%; max-width: 550px; }
+            .about-container { gap: 2rem; }
+            .text-wrapper {
+                align-items: center;
+                margin-top: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+                padding: 1rem 0;
+                gap: 0;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+            .nav-links a {
+                padding: 1rem;
+                display: block;
+            }
+            .hamburger { display: block; }
+            .contact-btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="#" class="logo">Nexus<span>Studio</span></a>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">Portfolio</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Blog</a></li>
+        </ul>
+        <button class="hamburger">
+            <i class="fas fa-bars"></i>
+        </button>
+        <button class="contact-btn">Contact Us</button>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content-wrapper">
+            <div class="hero-text-container">
+                <h1>Creative Solutions, Tangible Results</h1>
+                <p>We specialize in crafting digital experiences that not only look good but also perform exceptionally.</p>
+                <button class="hero-main-btn">Discover Our Work</button>
+            </div>
+            <div class="small-image-carousel-container">
+                <div class="small-image-carousel-inner">
+                    <div class="small-image-carousel-item slide-1"></div>
+                    <div class="small-image-carousel-item slide-2"></div>
+                    <div class="small-image-carousel-item slide-3"></div>
+                    <div class="small-image-carousel-item slide-4"></div>
+                    <div class="small-image-carousel-item slide-5"></div>
+                </div>
+                <div class="small-carousel-dots">
+                    <div class="small-carousel-dot active" data-index="0"></div>
+                    <div class="small-carousel-dot" data-index="1"></div>
+                    <div class="small-carousel-dot" data-index="2"></div>
+                    <div class="small-carousel-dot" data-index="3"></div>
+                    <div class="small-carousel-dot" data-index="4"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="single-card-container">
+        <div class="single-card-border-wrapper">
+            <div class="single-card">
+                <h2>Let's Bring Your Vision to Life</h2>
+                <p>Our team of experts is ready to transform your ideas into reality. With cutting-edge technology and creative design, we'll build a solution that exceeds your expectations.</p>
+                <button class="card-btn">Start Your Project</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="about-section">
+        <div class="about-container">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/iXMj7KPyFXc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="text-wrapper">
+                <img src="https://via.placeholder.com/100" alt="Organization Logo" class="about-logo">
+                <h2>Discover Our Mission</h2>
+                <p>We are dedicated to providing top-tier creative and technical services that empower our clients. Our mission is to blend innovation with purpose, delivering solutions that not only meet but exceed expectations and drive meaningful growth.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <h2>Our Services / మా సేవలు</h2>
+        <div class="services-grid">
+            <div class="service-card card-1" data-service="youtube-tv">
+                <div class="icon-wrapper"><i class="fas fa-tv"></i></div>
+                <div>
+                    <h3>YouTube TV</h3>
+                    <div class="telugu">బ్రదరన్ టీవి</div>
+                </div>
+            </div>
+            <div class="service-card card-2" data-service="songs">
+                <div class="icon-wrapper"><i class="fas fa-music"></i></div>
+                <div>
+                    <h3>Songs</h3>
+                    <div class="telugu">పాటలు</div>
+                </div>
+            </div>
+            <div class="service-card card-3" data-service="e-library">
+                <div class="icon-wrapper"><i class="fas fa-book-open"></i></div>
+                <div>
+                    <h3>E-Library</h3>
+                    <div class="telugu">ఇ-లైబ్రరీ</div>
+                </div>
+            </div>
+            <div class="service-card card-4" data-service="talent-hunting">
+                <div class="icon-wrapper"><i class="fas fa-search"></i></div>
+                <div>
+                    <h3>Talent Hunting</h3>
+                    <div class="telugu">టాలెంట్ హంటింగ్</div>
+                </div>
+            </div>
+            <div class="service-card card-5" data-service="recording-studio">
+                <div class="icon-wrapper"><i class="fas fa-microphone"></i></div>
+                <div>
+                    <h3>Recording Studio</h3>
+                    <div class="telugu">రికార్డింగ్ స్టూడియో</div>
+                </div>
+            </div>
+            <div class="service-card card-6" data-service="contact-us">
+                <div class="icon-wrapper"><i class="fas fa-envelope"></i></div>
+                <div>
+                    <h3>Contact Us</h3>
+                    <div class="telugu">మమ్మల్ని సంప్రదించండి</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="content-area">
+        <div id="default-content">
+            </div>
+        <div id="youtube-tv" class="service-content"><h2>YouTube TV / బ్రదరన్ టీవి</h2><p>Content for YouTube TV...</p></div>
+        <div id="songs" class="service-content"><h2>Songs / పాటలు</h2><p>Content for Songs...</p></div>
+        <div id="e-library" class="service-content"><h2>E-Library / ఇ-లైబ్రరీ</h2><p>Content for E-Library...</p></div>
+        <div id="talent-hunting" class="service-content"><h2>Talent Hunting / టాలెంట్ హంటింగ్</h2><p>Content for Talent Hunting...</p></div>
+        <div id="recording-studio" class="service-content"><h2>Recording Studio / రికార్డింగ్ స్టూడియో</h2><p>Content for Recording Studio...</p></div>
+        <div id="contact-us" class="service-content"><h2>Contact Us / మమ్మల్ని సంప్రదించండి</h2><p>Content for Contact Us...</p></div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2025 NexusStudio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hamburger Menu Logic
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('show');
+            });
+
+            // Infinite Carousel Logic
+            const carouselInner = document.querySelector('.small-image-carousel-inner');
+            const originalItems = document.querySelectorAll('.small-image-carousel-item');
+            const dots = document.querySelectorAll('.small-carousel-dot');
+            const numOriginalItems = originalItems.length;
+            
+            if (carouselInner && numOriginalItems > 0) {
+                const firstClone = originalItems[0].cloneNode(true);
+                const lastClone = originalItems[numOriginalItems - 1].cloneNode(true);
+                carouselInner.appendChild(firstClone);
+                carouselInner.insertBefore(lastClone, originalItems[0]);
+
+                let currentSlide = 1;
+                carouselInner.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+                const moveToSlide = (slideIndex) => {
+                    carouselInner.style.transition = 'transform 0.5s ease-in-out';
+                    currentSlide = slideIndex;
+                    carouselInner.style.transform = `translateX(-${currentSlide * 100}%)`;
+                    
+                    const dotIndex = (currentSlide - 1 + numOriginalItems) % numOriginalItems;
+                    dots.forEach(dot => dot.classList.remove('active'));
+                    dots[dotIndex]?.classList.add('active');
+                };
+                
+                carouselInner.addEventListener('transitionend', () => {
+                    if (currentSlide === 0) {
+                        carouselInner.style.transition = 'none';
+                        currentSlide = numOriginalItems;
+                        carouselInner.style.transform = `translateX(-${currentSlide * 100}%)`;
+                    }
+                    if (currentSlide === numOriginalItems + 1) {
+                        carouselInner.style.transition = 'none';
+                        currentSlide = 1;
+                        carouselInner.style.transform = `translateX(-${currentSlide * 100}%)`;
+                    }
+                });
+
+                let intervalId = setInterval(() => moveToSlide(currentSlide + 1), 4000);
+
+                dots.forEach(dot => {
+                    dot.addEventListener('click', (e) => {
+                        clearInterval(intervalId);
+                        moveToSlide(parseInt(e.target.dataset.index) + 1);
+                        intervalId = setInterval(() => moveToSlide(currentSlide + 1), 4000);
+                    });
+                });
+            }
+
+            // Service card functionality
+            const serviceCards = document.querySelectorAll('.service-card');
+            const allContent = document.querySelectorAll('.service-content');
+            const defaultContent = document.getElementById('default-content');
+            
+            const showContent = (serviceId) => {
+                allContent.forEach(content => content.classList.remove('active'));
+                const activeContent = document.getElementById(serviceId);
+                if (activeContent) {
+                    activeContent.classList.add('active');
+                }
+            };
+            
+            serviceCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const serviceId = this.getAttribute('data-service');
+                    serviceCards.forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    defaultContent.innerHTML = ''; // Clear default content
+                    showContent(serviceId);
+                });
+            });
+            
+            // Set initial active state
+            const initialCard = document.querySelector('[data-service="youtube-tv"]');
+            if(initialCard) {
+                 initialCard.classList.add('active');
+                 showContent('youtube-tv');
+            }
+        });
+    </script>
+</body>
+</html>
